@@ -1,0 +1,81 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Registration | CKD AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="auth-page">
+  <main class="auth-container">
+
+    <section class="auth-brand">
+      <a class="auth-logo" href="/">CKD<span>AI</span></a>
+      <h1>Join the CKD AI Doctor Portal.</h1>
+      <p>Create your professional account to access patient records that patients authorize you to view.</p>
+      <div class="auth-bullet">
+        ✦ Secure doctor account &nbsp; ✦ Patient privacy
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <h2>Doctor Registration</h2>
+      <p class="auth-subtitle">Create your doctor account.</p>
+
+      <form id="registerForm" data-portal="doctor">
+
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input type="text" id="name"
+                 placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email"
+                 placeholder="doctor@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password"
+                 placeholder="At least 10 characters"
+                 minlength="10" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm password</label>
+          <input type="password" id="confirmPassword"
+                 placeholder="Re-enter your password" required>
+        </div>
+
+        <div id="authMessage" class="auth-message"
+             role="alert" aria-live="polite"></div>
+
+        <button class="primary-btn auth-button"
+                type="submit" id="registerButton">
+          Create Doctor Account →
+        </button>
+
+      </form>
+
+      <p class="auth-footer">
+        Already registered?
+        <a href="/doctor-login.html">Doctor login</a>
+      </p>
+
+      <p class="auth-footer">
+        Are you a patient?
+        <a href="/register.html">Patient registration</a>
+      </p>
+
+      <a class="back-home" href="/">← Back to home</a>
+    </section>
+
+  </main>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

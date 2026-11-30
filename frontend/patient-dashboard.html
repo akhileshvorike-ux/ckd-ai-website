@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12365f">
+  <title>Patient Dashboard | CKD AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+<header class="dash-topbar">
+  <a class="logo" href="/dashboard.html">CKD<span>AI</span></a>
+  <nav class="dash-top-actions">
+    <a href="/screening.html">New screening</a>
+    <button class="logout-btn" type="button" onclick="logout()">Sign out</button>
+  </nav>
+</header>
+<main class="dashboard-shell">
+  <aside class="dash-sidebar">
+    <div class="sidebar-profile">
+      <div class="avatar" id="userAvatar">P</div>
+      <div><strong id="sidebarName">Patient</strong><small>Patient account</small></div>
+    </div>
+    <a class="side-link active" href="/dashboard.html"><span>▦</span> Overview</a>
+    <a class="side-link" href="/screening.html"><span>＋</span> New screening</a>
+    <a class="side-link" href="#history"><span>◷</span> Screening history</a>
+    <div class="sidebar-note"><span>✦</span><strong>Health awareness</strong><p>Your results are educational and do not replace a clinician's assessment.</p></div>
+  </aside>
+
+  <section class="dash-content">
+    <div class="dash-welcome">
+      <div>
+        <span class="dash-eyebrow">PATIENT WORKSPACE</span>
+        <h1>Welcome back, <span id="welcomeName">Patient</span></h1>
+        <p>Review your screening activity and continue your kidney health awareness journey.</p>
+      </div>
+      <a class="btn" href="/screening.html">＋ Start a screening</a>
+    </div>
+
+    <div class="patient-stat-grid">
+      <article class="dash-stat-card blue-stat"><div class="stat-icon">⌁</div><p>Total screenings</p><strong id="totalScreenings">—</strong><small>Your saved screening records</small></article>
+      <article class="dash-stat-card teal-stat"><div class="stat-icon">◷</div><p>Latest screening</p><strong id="latestDate">—</strong><small id="latestLabel">No screening yet</small></article>
+      <article class="dash-stat-card violet-stat"><div class="stat-icon">♡</div><p>Latest model result</p><strong id="latestPrediction">—</strong><small>Educational model output</small></article>
+    </div>
+
+    <div class="patient-overview-grid">
+      <article class="dash-panel latest-panel">
+        <div class="panel-heading"><div><span class="dash-eyebrow">MOST RECENT</span><h2>Your latest screening</h2></div><span class="panel-pill">AI summary</span></div>
+        <div id="latestEmpty" class="empty-state">You haven't completed a screening yet. Start your first screening to see your summary here.</div>
+        <div id="latestDetails" class="latest-result" hidden>
+          <div class="result-symbol" id="latestSymbol">✓</div>
+          <div class="latest-result-copy"><span class="muted-label">Prediction</span><h3 id="latestResultTitle">—</h3><p id="latestResultDate">—</p></div>
+          <div class="latest-score"><span>Model-estimated CKD score</span><strong id="latestScore">—</strong><small>Not a diagnosis</small></div>
+        </div>
+        <div class="panel-footnote">A model result cannot confirm or rule out CKD. Please discuss concerns and test results with a qualified healthcare professional.</div>
+      </article>
+      <article class="dash-panel wellness-panel">
+        <div class="wellness-art" aria-hidden="true">
+          <svg viewBox="0 0 260 190"><circle cx="130" cy="95" r="82" fill="#dff6f2"/><circle cx="130" cy="95" r="63" fill="#f5fffd"/><path d="M121 53c-21-19-47-3-48 26-2 28 16 54 37 48 18-5 13-25 6-37-8-14-2-23 5-37Z" fill="#f27f91" stroke="#ce5c75" stroke-width="3"/><path d="M139 53c21-19 47-3 48 26 2 28-16 54-37 48-18-5-13-25-6-37 8-14 2-23-5-37Z" fill="#f27f91" stroke="#ce5c75" stroke-width="3"/><path d="M126 78c8 19 1 35 4 56m4-56c-8 19-1 35-4 56" fill="none" stroke="#32aaa0" stroke-width="6" stroke-linecap="round"/><path d="M130 134v17" stroke="#32aaa0" stroke-width="5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="dash-eyebrow">A GENTLE REMINDER</span><h2>Small steps matter</h2>
+        <p>Keep copies of your laboratory reports and share them with your healthcare professional. Regular clinical follow-up is important for kidney health.</p>
+        <a href="/screening.html" class="text-link">Continue to screening →</a>
+      </article>
+    </div>
+
+    <article class="dash-panel history-panel" id="history">
+      <div class="panel-heading"><div><span class="dash-eyebrow">YOUR ACTIVITY</span><h2>Screening history</h2><p>Only you can see the screening records saved to your account.</p></div><a class="secondary-btn compact-btn" href="/screening.html">New screening</a></div>
+      <div class="history-table-wrap">
+        <table class="history-table"><thead><tr><th>Screening ID</th><th>Date</th><th>Prediction</th><th>Model-estimated score</th><th>SHAP explanation</th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="table-empty">Loading your screening history…</td></tr></tbody></table>
+      </div>
+      <p class="dashboard-message" id="dashboardMessage" role="status"></p>
+    </article>
+    <footer class="dashboard-footer">CKD AI · Educational screening only · Not a medical diagnosis</footer>
+  </section>
+</main>
+<script src="/js/patient-dashboard.js"></script>
+</body>
+</html>

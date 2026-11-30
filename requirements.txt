@@ -1,0 +1,11 @@
+Flask
+Flask-Cors
+gunicorn
+numpy
+pandas
+scikit-learn
+xgboost
+joblib
+shap
+firebase-admin
+requests

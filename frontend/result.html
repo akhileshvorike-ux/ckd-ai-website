@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Screening result | CKD AI</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      .explain-section {
+        margin: 24px 0;
+        padding: 22px;
+        border: 1px solid #dce8f4;
+        border-radius: 16px;
+        background: #fff;
+      }
+      .explain-section h2 {
+        margin: 0 0 8px;
+        color: #123b70;
+        font-size: 21px;
+      }
+      .explain-intro,
+      .muted-note {
+        color: #647b91;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .feature-row {
+        padding: 14px 0;
+        border-bottom: 1px solid #e8eef5;
+      }
+      .feature-row:last-child {
+        border-bottom: 0;
+      }
+      .feature-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-weight: 600;
+      }
+      .feature-track {
+        height: 9px;
+        margin-top: 9px;
+        border-radius: 20px;
+        background: #edf2f7;
+        overflow: hidden;
+      }
+      .feature-fill {
+        height: 100%;
+        border-radius: 20px;
+        background: #2686d9;
+      }
+      .feature-fill.negative {
+        background: #16a085;
+      }
+      .input-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .input-chip {
+        padding: 11px;
+        border-radius: 10px;
+        background: #f3f7fb;
+        font-size: 13px;
+      }
+      .input-chip strong {
+        display: block;
+        color: #123b70;
+        font-size: 15px;
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+      }
+      .result-status {
+        font-weight: 800;
+        font-size: 25px;
+        margin: 16px 0;
+      }
+      .result-disclaimer {
+        line-height: 1.6;
+      }
+      @media (max-width: 600px) {
+        .explain-section {
+          padding: 16px;
+        }
+        .feature-top {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="/">CKD<span>AI</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a><a href="/screening.html">New screening</a>
+      </div>
+    </nav>
+    <main class="result-container">
+      <section class="result-card">
+        <span class="tag">AI SCREENING SUMMARY</span>
+        <h1>Your screening result</h1>
+        <div id="resultStatus" class="result-status">Loading result…</div>
+        <div class="probability-box">
+          <p>Model-estimated CKD score</p>
+          <h2 id="riskProbability">—</h2>
+          <small
+            >This is the model's estimated score, not a confirmed
+            diagnosis.</small
+          >
+        </div>
+        <p id="resultMessage" class="result-message">
+          Please wait while your result is loaded.
+        </p>
+
+        <section class="explain-section" aria-live="polite">
+          <h2>Why did the AI make this prediction?</h2>
+          <p class="explain-intro">
+            The SHAP explanation shows which values influenced this particular
+            model output. Positive contributions push the model towards CKD;
+            negative contributions push it away from CKD.
+          </p>
+          <div id="explanationStatus" class="muted-note">
+            Loading explanation…
+          </div>
+          <div id="featureList"></div>
+          <p class="muted-note" id="explanationNote"></p>
+        </section>
+
+        <section class="explain-section">
+          <h2>Patient input summary</h2>
+          <p class="explain-intro">
+            Values entered for this screening. Fields not supplied were handled
+            by the model's preprocessing pipeline.
+          </p>
+          <div id="patientInputs" class="input-grid"></div>
+          <p class="muted-note" id="missingInputs"></p>
+        </section>
+
+        <div class="result-actions">
+          <a href="/screening.html" class="primary-btn">Start new screening</a
+          ><a href="/" class="secondary-btn">Return home</a>
+        </div>
+        <p class="result-disclaimer">
+          Important: This educational screening result cannot confirm or exclude
+          CKD. SHAP values describe model behaviour, not medical causes. Consult
+          a qualified healthcare professional and follow recommended laboratory
+          testing.
+        </p>
+      </section>
+    </main>
+    <script>
+      (() => {
+        const raw = localStorage.getItem("ckdResult");
+        const statusEl = document.getElementById("resultStatus");
+        const scoreEl = document.getElementById("riskProbability");
+        const messageEl = document.getElementById("resultMessage");
+        const explanationStatus = document.getElementById("explanationStatus");
+        const featureList = document.getElementById("featureList");
+        const explanationNote = document.getElementById("explanationNote");
+        const patientInputs = document.getElementById("patientInputs");
+        const missingInputs = document.getElementById("missingInputs");
+        const labels = {
+          age: "Age",
+          bp: "Blood pressure",
+          sg: "Specific gravity",
+          al: "Albumin",
+          su: "Sugar",
+          rbc: "Red blood cells",
+          pc: "Pus cells",
+          pcc: "Pus cell clumps",
+          ba: "Bacteria",
+          bgr: "Blood glucose",
+          bu: "Blood urea",
+          sc: "Serum creatinine",
+          sod: "Sodium",
+          pot: "Potassium",
+          hemo: "Haemoglobin",
+          pcv: "Packed cell volume",
+          wc: "White blood cell count",
+          rc: "Red blood cell count",
+          htn: "Hypertension",
+          dm: "Diabetes mellitus",
+          cad: "Coronary artery disease",
+          appet: "Appetite",
+          pe: "Pedal oedema",
+          ane: "Anaemia",
+        };
+        if (!raw) {
+          statusEl.textContent = "No screening result found";
+          messageEl.textContent = "Please complete the screening form first.";
+          explanationStatus.textContent = "No explanation is available.";
+          return;
+        }
+        try {
+          const data = JSON.parse(raw);
+          statusEl.textContent =
+            data.result || data.prediction || "Result available";
+          const score = data.risk_probability;
+          scoreEl.textContent =
+            score === null || score === undefined
+              ? "Not available"
+              : `${score}%`;
+          messageEl.textContent =
+            data.message ||
+            "Please discuss this result with a healthcare professional.";
+
+          const explanation = data.explanation;
+          if (
+            explanation &&
+            explanation.available &&
+            Array.isArray(explanation.features) &&
+            explanation.features.length
+          ) {
+            explanationStatus.textContent =
+              "Top factors influencing this prediction (SHAP)";
+            const maxValue = Math.max(
+              ...explanation.features.map((x) =>
+                Math.abs(Number(x.contribution) || 0),
+              ),
+              0.000001,
+            );
+            explanation.features.forEach((item) => {
+              const value = Number(item.contribution) || 0;
+              const row = document.createElement("div");
+              row.className = "feature-row";
+              const top = document.createElement("div");
+              top.className = "feature-top";
+              const name = document.createElement("span");
+              name.textContent = labels[item.feature] || item.feature;
+              const direction = document.createElement("span");
+              direction.textContent = `${value >= 0 ? "Towards CKD" : "Away from CKD"} · ${value.toFixed(4)}`;
+              top.append(name, direction);
+              const val = document.createElement("div");
+              val.className = "muted-note";
+              val.textContent = `Entered value: ${item.value}`;
+              const track = document.createElement("div");
+              track.className = "feature-track";
+              const fill = document.createElement("div");
+              fill.className = `feature-fill ${value < 0 ? "negative" : ""}`;
+              fill.style.width = `${Math.max(2, (Math.abs(value) / maxValue) * 100)}%`;
+              track.append(fill);
+              row.append(top, val, track);
+              featureList.append(row);
+            });
+          } else {
+            explanationStatus.textContent =
+              explanation?.note ||
+              "SHAP explanation is not available for this result. The prediction itself is still shown above.";
+          }
+          explanationNote.textContent = explanation?.note || "";
+
+          const inputs = data.patient_inputs || {};
+          Object.entries(inputs).forEach(([key, value]) => {
+            if (value === null || value === undefined || value === "") return;
+            const chip = document.createElement("div");
+            chip.className = "input-chip";
+            const label = document.createElement("span");
+            label.textContent = labels[key] || key;
+            const strong = document.createElement("strong");
+            strong.textContent = value;
+            chip.append(label, strong);
+            patientInputs.append(chip);
+          });
+          const missing = data.missing_features || [];
+          missingInputs.textContent = missing.length
+            ? `Not provided; handled by preprocessing: ${missing.map((x) => labels[x] || x).join(", ")}`
+            : "All model features were supplied.";
+        } catch (error) {
+          statusEl.textContent = "Unable to display result";
+          messageEl.textContent =
+            "The saved result could not be read. Please run the screening again.";
+          explanationStatus.textContent = "Explanation could not be displayed.";
+        }
+      })();
+    </script>
+  </body>
+</html>

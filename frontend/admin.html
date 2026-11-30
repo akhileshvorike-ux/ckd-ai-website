@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#12365f" />
+    <title>Admin Dashboard | CKD AI</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="dashboard-page admin-dashboard-page">
+    <header class="dash-topbar">
+      <a class="logo" href="/dashboard.html">CKD<span>AI</span></a>
+      <nav class="dash-top-actions">
+        <span class="admin-top-label">Administrator workspace</span
+        ><button class="logout-btn" type="button" onclick="logout()">
+          Sign out
+        </button>
+      </nav>
+    </header>
+    <main class="admin-dash-main">
+      <div class="dash-welcome admin-welcome">
+        <div>
+          <span class="dash-eyebrow">SYSTEM OVERVIEW</span>
+          <h1>Admin dashboard</h1>
+          <p>
+            Monitor platform usage, screening activity and registered accounts.
+          </p>
+        </div>
+        <button
+          class="secondary-btn compact-btn"
+          type="button"
+          id="refreshDashboard"
+        >
+          ↻ Refresh data
+        </button>
+      </div>
+      <section class="admin-stat-grid">
+        <article class="dash-stat-card blue-stat">
+          <div class="stat-icon">♙</div>
+          <p>Registered users</p>
+          <strong id="totalUsers">—</strong><small>All platform accounts</small>
+        </article>
+        <article class="dash-stat-card teal-stat">
+          <div class="stat-icon">♡</div>
+          <p>Patients</p>
+          <strong id="totalPatients">—</strong><small>Patient accounts</small>
+        </article>
+        <article class="dash-stat-card violet-stat">
+          <div class="stat-icon">▣</div>
+          <p>Total screenings</p>
+          <strong id="totalScreenings">—</strong
+          ><small>Saved model predictions</small>
+        </article>
+        <article class="dash-stat-card coral-stat">
+          <div class="stat-icon">✚</div>
+          <p>CKD predictions</p>
+          <strong id="ckdPredictions">—</strong
+          ><small>Model output labelled CKD</small>
+        </article>
+        <article class="dash-stat-card green-stat">
+          <div class="stat-icon">✓</div>
+          <p>NOT CKD predictions</p>
+          <strong id="notCkdPredictions">—</strong
+          ><small>Model output labelled NOT CKD</small>
+        </article>
+        <article class="dash-stat-card amber-stat">
+          <div class="stat-icon">♛</div>
+          <p>Administrators</p>
+          <strong id="totalAdmins">—</strong><small>Admin accounts</small>
+        </article>
+      </section>
+      <section class="admin-analytics-grid">
+        <article class="dash-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="dash-eyebrow">LAST 7 DAYS</span>
+              <h2>Screening activity</h2>
+              <p>Number of screenings saved each day.</p>
+            </div>
+          </div>
+          <div class="activity-chart" id="activityChart">
+            <p class="chart-empty">Loading activity…</p>
+          </div>
+        </article>
+        <article class="dash-panel prediction-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="dash-eyebrow">PREDICTION BREAKDOWN</span>
+              <h2>Model outputs</h2>
+            </div>
+          </div>
+          <div class="prediction-meter">
+            <div class="meter-label">
+              <span>CKD</span><strong id="ckdPercent">0%</strong>
+            </div>
+            <div class="meter-track"><span id="ckdMeter"></span></div>
+          </div>
+          <div class="prediction-meter">
+            <div class="meter-label">
+              <span>NOT CKD</span><strong id="notCkdPercent">0%</strong>
+            </div>
+            <div class="meter-track not-meter">
+              <span id="notCkdMeter"></span>
+            </div>
+          </div>
+          <p class="panel-footnote">
+            These counts reflect model predictions, not confirmed clinical
+            diagnoses.
+          </p>
+        </article>
+      </section>
+      <section class="dash-panel admin-users-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="dash-eyebrow">ACCOUNT MANAGEMENT</span>
+            <h2>Registered users</h2>
+            <p>Review patient and administrator accounts.</p>
+          </div>
+        </div>
+        <div class="admin-search">
+          <input
+            type="search"
+            id="searchUser"
+            placeholder="Search by name or email"
+          /><select id="roleFilter">
+            <option value="all">All roles</option>
+            <option value="patient">Patients</option>
+            <option value="admin">Admins</option>
+          </select>
+        </div>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable">
+              <tr>
+                <td colspan="5" class="table-empty">Loading users…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="dashboard-message" id="adminMessage" role="status"></p>
+      </section>
+      <footer class="dashboard-footer">
+        CKD AI · Administrator access · Handle account information responsibly
+      </footer>
+    </main>
+    <script src="/js/admin-dashboard.js"></script>
+  </body>
+</html>

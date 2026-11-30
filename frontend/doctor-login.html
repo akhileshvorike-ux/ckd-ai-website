@@ -1,0 +1,75 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Login | CKD AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+
+  <main class="auth-container">
+
+    <section class="auth-brand">
+      <a class="auth-logo" href="/">CKD<span>AI</span></a>
+      <h1>Welcome to the CKD AI Doctor Portal.</h1>
+      <p>Access your authorized patient screening records.</p>
+      <div class="auth-bullet">
+        ✦ Secure doctor access &nbsp; ✦ Patient records
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <h2>Doctor Sign in</h2>
+      <p class="auth-subtitle">Sign in using your doctor account.</p>
+
+      <form id="loginForm" data-portal="doctor">
+
+        <div class="form-group">
+          <label for="email">Doctor email</label>
+          <input type="email" id="email"
+                 placeholder="doctor@example.com"
+                 autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password"
+                 placeholder="Your password"
+                 autocomplete="current-password" required>
+        </div>
+        <div class="forgot-password">
+          <a href="/forgot-password.html">
+            Forgot Password?
+          </a>
+        </div>
+
+        <div id="authMessage" class="auth-message"
+             role="alert" aria-live="polite"></div>
+
+        <button class="primary-btn auth-button"
+                type="submit" id="loginButton">
+          Doctor Sign in →
+        </button>
+
+      </form>
+
+      <p class="auth-footer">
+        New doctor?
+        <a href="/doctor-register.html">Create a doctor account</a>
+      </p>
+
+      <p class="auth-footer">
+        Are you a patient?
+        <a href="/login.html">Patient login</a>
+      </p>
+
+      <a class="back-home" href="/">← Back to home</a>
+    </section>
+
+  </main>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CKD Risk Screening | CKD AI</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="logo" href="/">CKD<span>AI</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a><a href="/screening.html">Screening</a>
+      </div>
+    </nav>
+    <main class="screening-container">
+      <header class="screening-header">
+        <span class="tag">PATIENT SCREENING</span>
+        <h1>CKD risk assessment</h1>
+        <p>
+          Enter the available health measurements to run the educational
+          screening model.
+        </p>
+      </header>
+      <div class="notice" style="margin-bottom: 20px">
+        Use values from recent medical tests where possible. This tool does not
+        diagnose kidney disease. Optional measurements can be left blank if
+        unavailable.
+      </div>
+      <div class="sample-box">
+        <div>
+          <strong>Try example inputs</strong>
+          <p>
+            Illustrative values for testing only, not real patient information.
+          </p>
+        </div>
+        <button type="button" id="sampleButton" class="secondary-btn">
+          Fill Example Inputs
+        </button>
+      </div>
+      <form id="screeningForm">
+        <section class="form-section">
+          <h2>01 · Basic information</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="age">Age (years)</label
+              ><input type="number" id="age" min="1" max="120" required />
+            </div>
+            <div class="form-group">
+              <label for="bp">Blood pressure (mm/Hg)</label
+              ><input type="number" id="bp" min="50" max="250" required />
+            </div>
+          </div>
+        </section>
+        <section class="form-section">
+          <h2>02 · Urine measurements</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="sg">Specific gravity</label
+              ><input
+                type="number"
+                id="sg"
+                step=".001"
+                min="1"
+                max="1.04"
+                placeholder="e.g. 1.020"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="al">Albumin (0–5)</label
+              ><input type="number" id="al" min="0" max="5" required />
+            </div>
+            <div class="form-group">
+              <label for="su">Sugar (0–5)</label
+              ><input type="number" id="su" min="0" max="5" required />
+            </div>
+          </div>
+        </section>
+        <section class="form-section">
+          <h2>03 · Blood measurements</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bgr">Random blood glucose</label
+              ><input
+                type="number"
+                id="bgr"
+                min="0"
+                placeholder="mg/dL"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="bu">Blood urea</label
+              ><input
+                type="number"
+                id="bu"
+                min="0"
+                placeholder="mg/dL"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="sc">Serum creatinine</label
+              ><input
+                type="number"
+                id="sc"
+                min="0"
+                step=".01"
+                placeholder="mg/dL"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="hemo">Hemoglobin</label
+              ><input
+                type="number"
+                id="hemo"
+                min="0"
+                step=".1"
+                placeholder="g/dL"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="sod"
+                >Sodium <span class="field-help">(optional)</span></label
+              ><input type="number" id="sod" placeholder="mEq/L" />
+            </div>
+            <div class="form-group">
+              <label for="pot"
+                >Potassium <span class="field-help">(optional)</span></label
+              ><input type="number" id="pot" step=".1" placeholder="mEq/L" />
+            </div>
+            <div class="form-group">
+              <label for="pcv"
+                >Packed cell volume
+                <span class="field-help">(optional)</span></label
+              ><input type="number" id="pcv" placeholder="e.g. PCV value" />
+            </div>
+            <div class="form-group">
+              <label for="wc"
+                >White blood cell count
+                <span class="field-help">(optional)</span></label
+              ><input type="number" id="wc" placeholder="cells/cumm" />
+            </div>
+            <div class="form-group">
+              <label for="rc"
+                >Red blood cell count
+                <span class="field-help">(optional)</span></label
+              ><input
+                type="number"
+                id="rc"
+                step=".1"
+                placeholder="millions/cumm"
+              />
+            </div>
+          </div>
+        </section>
+        <div class="submit-section">
+          <button type="submit" id="predictButton" class="primary-btn">
+            Run AI screening →
+          </button>
+          <p id="statusMessage" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </main>
+    <footer>
+      <span>CKD AI · Educational screening</span
+      ><span>Not a medical diagnosis</span>
+    </footer>
+    <script src="/js/script.js"></script>
+  </body>
+</html>

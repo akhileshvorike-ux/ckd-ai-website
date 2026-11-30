@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doctor Dashboard | CKD AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f5fa;
+            color: #172b45;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #123653;
+            color: white;
+            padding: 25px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: #39d9bf;
+        }
+
+        .sidebar p {
+            color: #b5cfdf;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a,
+        .sidebar button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 12px;
+            color: white;
+            background: #ffffff12;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover,
+        .sidebar button:hover {
+            background: #0d9488;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header p {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .welcome {
+            background: linear-gradient(
+                120deg, #0369a1, #0d9488
+            );
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .welcome p {
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #1236530d;
+            border-top: 4px solid #0d9488;
+        }
+
+        .card h2 {
+            font-size: 36px;
+            margin-top: 15px;
+            color: #0369a1;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #edf6fa;
+        }
+
+        .view-btn {
+            background: #0d9488;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+        }
+
+        #message {
+            color: #b45309;
+            margin-bottom: 15px;
+        }
+
+        #history {
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo"
+     style="display:flex;align-items:center;gap:12px;">
+
+    <img src="/images/ckd-logo.png"
+         alt="CKD AI Logo"
+         style="width:60px;height:60px;
+                object-fit:contain;
+                border-radius:12px;">
+
+    <div>CKD<span>AI</span></div>
+
+</div>
+
+        <p>DOCTOR PORTAL</p>
+
+        <a href="#dashboard">🏠 Dashboard</a>
+        <a href="/screening.html">🩺 New Screening</a>
+        <a href="#patients">👥 My Patients</a>
+        <a href="#reports">📋 Screening Reports</a>
+
+        <button id="logoutButton">
+            Logout
+        </button>
+
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <div class="header">
+            <h1>Doctor Dashboard</h1>
+            <p>Chronic Kidney Disease Screening System</p>
+        </div>
+
+        <section class="welcome">
+
+            <h1 id="doctorName">
+                Welcome, Doctor!
+            </h1>
+
+            <p>
+                Manage authorized patients, review screening
+                results and monitor kidney health records.
+            </p>
+
+        </section>
+
+        <p id="message"></p>
+
+        <section class="stats">
+
+            <div class="card">
+                <h3>👥 Total Patients</h3>
+                <h2 id="totalPatients">—</h2>
+            </div>
+
+            <div class="card">
+                <h3>📋 Total Screenings</h3>
+                <h2 id="totalScreenings">—</h2>
+            </div>
+
+            <div class="card">
+                <h3>🔔 Pending Requests</h3>
+                <h2 id="pendingRequests">—</h2>
+            </div>
+
+        </section>
+
+        <section class="panel" id="patients">
+
+            <h2>My Patients</h2>
+
+            <input
+                type="search"
+                id="patientSearch"
+                placeholder="Search patient name..."
+            >
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Email</th>
+                        <th>Latest Prediction</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="patientTable">
+                    <tr>
+                        <td colspan="4" class="empty">
+                            Loading patients...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <section class="panel" id="reports">
+
+            <h2>Patient Screening Reports</h2>
+
+            <div id="history">
+                Select an authorized patient to view reports.
+            </div>
+
+        </section>
+
+        <p style="color:#64748b;font-size:13px;">
+            CKD AI is a screening assistance tool,
+            not a substitute for clinical diagnosis.
+        </p>
+
+    </main>
+
+    <script>
+
+        let patients = [];
+
+        async function getData(url) {
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error(
+                    "Request failed: " + response.status
+                );
+            }
+
+            const data = await response.json();
+
+            if (data.status !== "success") {
+                throw new Error(
+                    data.message || "Unable to load data."
+                );
+            }
+
+            return data;
+        }
+
+        async function loadDashboard() {
+
+            try {
+
+                const data = await getData(
+                    "/doctor/dashboard"
+                );
+
+                document.getElementById(
+                    "doctorName"
+                ).textContent =
+                    "Welcome, " +
+                    (data.doctor?.name || "Doctor") + "!";
+
+                document.getElementById(
+                    "totalPatients"
+                ).textContent = data.total_patients;
+
+                document.getElementById(
+                    "totalScreenings"
+                ).textContent = data.total_screenings;
+
+                document.getElementById(
+                    "pendingRequests"
+                ).textContent = data.pending_requests;
+
+                const patientData = await getData(
+                    "/doctor/patients"
+                );
+
+                patients = patientData.patients || [];
+
+                renderPatients(patients);
+
+            } catch (error) {
+
+                document.getElementById(
+                    "message"
+                ).textContent =
+                    "Unable to load dashboard: " +
+                    error.message;
+
+                document.getElementById(
+                    "patientTable"
+                ).textContent =
+                    "Unable to load patient records.";
+
+            }
+        }
+
+        function renderPatients(list) {
+
+            const table = document.getElementById(
+                "patientTable"
+            );
+
+            table.replaceChildren();
+
+            if (list.length === 0) {
+
+                const row = table.insertRow();
+                const cell = row.insertCell();
+
+                cell.colSpan = 4;
+                cell.className = "empty";
+                cell.textContent =
+                    "No authorized patients found.";
+
+                return;
+            }
+
+            list.forEach(patient => {
+
+                const row = table.insertRow();
+
+                row.insertCell().textContent =
+                    patient.name;
+
+                row.insertCell().textContent =
+                    patient.email;
+
+                row.insertCell().textContent =
+                    patient.latest_prediction ||
+                    "Not screened";
+
+                const button =
+                    document.createElement("button");
+
+                button.className = "view-btn";
+                button.textContent = "View Reports";
+
+                button.addEventListener("click", () => {
+                    viewReports(patient.id);
+                });
+
+                row.insertCell().appendChild(button);
+
+            });
+        }
+
+        document.getElementById(
+            "patientSearch"
+        ).addEventListener("input", event => {
+
+            const search =
+                event.target.value.toLowerCase();
+
+            renderPatients(
+                patients.filter(patient =>
+                    patient.name.toLowerCase()
+                    .includes(search)
+                )
+            );
+        });
+
+        async function viewReports(patientId) {
+
+            const history = document.getElementById(
+                "history"
+            );
+
+            history.textContent = "Loading reports...";
+
+            try {
+
+                const data = await getData(
+                    "/doctor/patients/" +
+                    patientId + "/screenings"
+                );
+
+                const records = data.history || [];
+
+                history.textContent = records.length
+                    ? records.map(record =>
+                        "Date: " + record.created_at +
+                        "\nPrediction: " +
+                        record.prediction
+                    ).join("\n\n")
+                    : "No screening reports available.";
+
+            } catch (error) {
+
+                history.textContent = error.message;
+
+            }
+
+            document.getElementById(
+                "reports"
+            ).scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        document.getElementById(
+            "logoutButton"
+        ).addEventListener("click", async () => {
+
+            try {
+
+                const csrfResponse =
+                    await fetch("/csrf-token");
+
+                const csrfData =
+                    await csrfResponse.json();
+
+                const response = await fetch("/logout", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRF-Token":
+                            csrfData.csrf_token
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Logout failed.");
+                }
+
+                window.location.href =
+                    "/doctor-login.html";
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+        });
+
+        loadDashboard();
+
+    </script>
+
+</body>
+</html>
