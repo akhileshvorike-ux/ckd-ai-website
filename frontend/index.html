@@ -6,6 +6,10 @@
     <meta name="theme-color" content="#12365f" />
     <title>CKD AI | Kidney Health Screening</title>
     <link rel="stylesheet" href="/css/style.css" />
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#123b70">
+    <link rel="apple-touch-icon"
+          href="/images/icon-192.png">
   </head>
   <body>
     <nav class="navbar">
@@ -214,5 +218,19 @@
       ><span>Educational screening only · Not a medical diagnosis</span>
     </footer>
     <script src="/js/script.js"></script>
+    <script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker
+            .register("/service-worker.js")
+            .then(() => {
+                console.log("CKD AI PWA registered");
+            })
+            .catch((error) => {
+                console.error(error);
+            });
+    });
+}
+</script>
   </body>
 </html>
