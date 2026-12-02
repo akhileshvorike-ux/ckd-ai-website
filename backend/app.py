@@ -369,7 +369,12 @@ def csrf_token():
 
 @app.before_request
 def protect_pages():
-
+    # Allow public PWA files
+    if request.path in {
+        "/manifest.json",
+        "/service-worker.js"
+    }:
+        return None
     # All POST requests must contain a valid CSRF token.
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
 
